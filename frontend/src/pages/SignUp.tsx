@@ -50,29 +50,29 @@ export function SignUp({ onNavigateToSignIn }: SignUpProps) {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-green-50 via-emerald-50 to-teal-100 flex items-center justify-center p-4 md:py-12 relative overflow-hidden font-sans">
+    <div className="min-h-screen bg-gradient-to-br from-green-50 via-emerald-50 to-teal-100 flex items-center justify-center p-3 sm:p-4 md:py-12 relative overflow-hidden font-sans">
       {/* Decorative background blobs */}
       <div className="absolute top-10 right-10 md:right-1/4 w-80 h-80 bg-teal-300 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob"></div>
       <div className="absolute top-1/3 left-10 md:left-1/4 w-72 h-72 bg-emerald-300 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob animation-delay-2000"></div>
       <div className="absolute bottom-10 right-1/3 w-96 h-96 bg-green-300 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob animation-delay-4000"></div>
 
       <div className="relative z-10 w-full max-w-lg animate-in fade-in slide-in-from-bottom-4 duration-700">
-        <div className="bg-white/60 backdrop-blur-xl rounded-[2rem] shadow-[0_20px_60px_-15px_rgba(0,0,0,0.1)] border border-white/80 p-8 md:p-10 overflow-hidden relative">
+        <div className="bg-white/60 backdrop-blur-xl rounded-[1.5rem] sm:rounded-[2rem] shadow-[0_20px_60px_-15px_rgba(0,0,0,0.1)] border border-white/80 p-5 sm:p-10 overflow-hidden relative">
           
           {/* Subtle top glare effect */}
           <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-white/80 to-transparent"></div>
 
-          <div className="text-center mb-8">
-            <div className="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-br from-green-400 to-emerald-600 rounded-2xl shadow-lg shadow-emerald-500/30 mb-4 transform transition-transform hover:scale-110 hover:rotate-3 duration-300">
-              <Sprout className="w-8 h-8 text-white" />
+          <div className="text-center mb-6 sm:mb-8">
+            <div className="inline-flex items-center justify-center w-12 h-12 sm:w-16 sm:h-16 bg-gradient-to-br from-green-400 to-emerald-600 rounded-2xl shadow-lg shadow-emerald-500/30 mb-3 sm:mb-4 transform transition-transform hover:scale-110 hover:rotate-3 duration-300">
+              <Sprout className="w-6 h-6 sm:w-8 sm:h-8 text-white" />
             </div>
-            <h1 className="text-3xl md:text-4xl font-black bg-clip-text text-transparent bg-gradient-to-r from-green-700 to-teal-700 mb-2 tracking-tight">
+            <h1 className="text-2xl sm:text-4xl font-black bg-clip-text text-transparent bg-gradient-to-r from-green-700 to-teal-700 mb-1 sm:mb-2 tracking-tight">
               Join F2C
             </h1>
-            <p className="text-gray-600 font-medium">Create your account to connect directly</p>
+            <p className="text-sm sm:text-base text-gray-600 font-medium">Create your account to connect directly</p>
           </div>
 
-          <form onSubmit={handleSubmit} className="space-y-5">
+          <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-5">
             <div>
               <label className="block text-sm font-bold text-gray-700 mb-3 ml-1">
                 I am a...
@@ -81,7 +81,7 @@ export function SignUp({ onNavigateToSignIn }: SignUpProps) {
                 <button
                   type="button"
                   onClick={() => setFormData({ ...formData, user_type: 'farmer' })}
-                  className={`p-4 rounded-xl border-2 transition-all duration-300 flex flex-col items-center justify-center gap-2 group hover:-translate-y-1 ${
+                  className={`p-3 sm:p-4 rounded-xl border-2 transition-all duration-300 flex flex-col items-center justify-center gap-2 group hover:-translate-y-1 ${
                     formData.user_type === 'farmer'
                       ? 'border-emerald-500 bg-emerald-50/80 shadow-md shadow-emerald-500/10'
                       : 'border-white/60 bg-white/40 hover:bg-white/60 hover:border-emerald-200'
@@ -101,7 +101,7 @@ export function SignUp({ onNavigateToSignIn }: SignUpProps) {
                 <button
                   type="button"
                   onClick={() => setFormData({ ...formData, user_type: 'consumer' })}
-                  className={`p-4 rounded-xl border-2 transition-all duration-300 flex flex-col items-center justify-center gap-2 group hover:-translate-y-1 ${
+                  className={`p-3 sm:p-4 rounded-xl border-2 transition-all duration-300 flex flex-col items-center justify-center gap-2 group hover:-translate-y-1 ${
                     formData.user_type === 'consumer'
                       ? 'border-blue-500 bg-blue-50/80 shadow-md shadow-blue-500/10'
                       : 'border-white/60 bg-white/40 hover:bg-white/60 hover:border-blue-200'
@@ -121,14 +121,14 @@ export function SignUp({ onNavigateToSignIn }: SignUpProps) {
               </div>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-5">
                <div className="md:col-span-2">
-                  <label htmlFor="full_name" className="block text-sm font-bold text-gray-700 mb-1.5 ml-1">
+                  <label htmlFor="full_name" className="block text-xs sm:text-sm font-bold text-gray-700 mb-1 sm:mb-1.5 ml-1">
                     Full Name
                   </label>
                   <div className="relative group">
-                    <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none transition-colors group-focus-within:text-emerald-500 text-gray-400">
-                      <User className="h-5 w-5" />
+                    <div className="absolute inset-y-0 left-0 pl-3.5 sm:pl-4 flex items-center pointer-events-none transition-colors group-focus-within:text-emerald-500 text-gray-400">
+                      <User className="h-4 w-4 sm:h-5 sm:w-5" />
                     </div>
                     <input
                       type="text"
@@ -136,19 +136,19 @@ export function SignUp({ onNavigateToSignIn }: SignUpProps) {
                       required
                       value={formData.full_name}
                       onChange={(e) => setFormData({ ...formData, full_name: e.target.value })}
-                      className="w-full pl-11 pr-4 py-3 bg-white/50 backdrop-blur-sm border border-white/60 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 shadow-inner transition-all placeholder-gray-400 font-medium text-gray-900 focus:bg-white"
+                      className="w-full pl-10 sm:pl-11 pr-4 py-2 sm:py-3 bg-white/50 backdrop-blur-sm border border-white/60 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 shadow-inner transition-all placeholder-gray-400 font-medium text-gray-900 focus:bg-white text-sm sm:text-base"
                       placeholder="John Doe"
                     />
                   </div>
                </div>
 
                <div className="md:col-span-2">
-                  <label htmlFor="email" className="block text-sm font-bold text-gray-700 mb-1.5 ml-1">
+                  <label htmlFor="email" className="block text-xs sm:text-sm font-bold text-gray-700 mb-1 sm:mb-1.5 ml-1">
                     Email Address
                   </label>
                   <div className="relative group">
-                    <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none transition-colors group-focus-within:text-emerald-500 text-gray-400">
-                      <Mail className="h-5 w-5" />
+                    <div className="absolute inset-y-0 left-0 pl-3.5 sm:pl-4 flex items-center pointer-events-none transition-colors group-focus-within:text-emerald-500 text-gray-400">
+                      <Mail className="h-4 w-4 sm:h-5 sm:w-5" />
                     </div>
                     <input
                       type="email"
@@ -156,19 +156,19 @@ export function SignUp({ onNavigateToSignIn }: SignUpProps) {
                       required
                       value={formData.email}
                       onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                      className="w-full pl-11 pr-4 py-3 bg-white/50 backdrop-blur-sm border border-white/60 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 shadow-inner transition-all placeholder-gray-400 font-medium text-gray-900 focus:bg-white"
+                      className="w-full pl-10 sm:pl-11 pr-4 py-2 sm:py-3 bg-white/50 backdrop-blur-sm border border-white/60 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 shadow-inner transition-all placeholder-gray-400 font-medium text-gray-900 focus:bg-white text-sm sm:text-base"
                       placeholder="you@example.com"
                     />
                   </div>
                </div>
 
                <div>
-                  <label htmlFor="password" className="block text-sm font-bold text-gray-700 mb-1.5 ml-1">
+                  <label htmlFor="password" className="block text-xs sm:text-sm font-bold text-gray-700 mb-1 sm:mb-1.5 ml-1">
                     Password
                   </label>
                   <div className="relative group">
-                    <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none transition-colors group-focus-within:text-emerald-500 text-gray-400">
-                      <Lock className="h-5 w-5" />
+                    <div className="absolute inset-y-0 left-0 pl-3.5 sm:pl-4 flex items-center pointer-events-none transition-colors group-focus-within:text-emerald-500 text-gray-400">
+                      <Lock className="h-4 w-4 sm:h-5 sm:w-5" />
                     </div>
                     <input
                       type="password"
@@ -176,19 +176,19 @@ export function SignUp({ onNavigateToSignIn }: SignUpProps) {
                       required
                       value={formData.password}
                       onChange={(e) => setFormData({ ...formData, password: e.target.value })}
-                      className="w-full pl-11 pr-4 py-3 bg-white/50 backdrop-blur-sm border border-white/60 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 shadow-inner transition-all placeholder-gray-400 font-medium text-gray-900 focus:bg-white"
+                      className="w-full pl-10 sm:pl-11 pr-4 py-2 sm:py-3 bg-white/50 backdrop-blur-sm border border-white/60 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 shadow-inner transition-all placeholder-gray-400 font-medium text-gray-900 focus:bg-white text-sm sm:text-base"
                       placeholder="••••••••"
                     />
                   </div>
                </div>
 
                <div>
-                  <label htmlFor="confirmPassword" className="block text-sm font-bold text-gray-700 mb-1.5 ml-1">
+                  <label htmlFor="confirmPassword" className="block text-xs sm:text-sm font-bold text-gray-700 mb-1 sm:mb-1.5 ml-1">
                     Confirm Password
                   </label>
                   <div className="relative group">
-                    <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none transition-colors group-focus-within:text-emerald-500 text-gray-400">
-                      <Lock className="h-5 w-5" />
+                    <div className="absolute inset-y-0 left-0 pl-3.5 sm:pl-4 flex items-center pointer-events-none transition-colors group-focus-within:text-emerald-500 text-gray-400">
+                      <Lock className="h-4 w-4 sm:h-5 sm:w-5" />
                     </div>
                     <input
                       type="password"
@@ -196,45 +196,45 @@ export function SignUp({ onNavigateToSignIn }: SignUpProps) {
                       required
                       value={formData.confirmPassword}
                       onChange={(e) => setFormData({ ...formData, confirmPassword: e.target.value })}
-                      className="w-full pl-11 pr-4 py-3 bg-white/50 backdrop-blur-sm border border-white/60 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 shadow-inner transition-all placeholder-gray-400 font-medium text-gray-900 focus:bg-white"
+                      className="w-full pl-10 sm:pl-11 pr-4 py-2 sm:py-3 bg-white/50 backdrop-blur-sm border border-white/60 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 shadow-inner transition-all placeholder-gray-400 font-medium text-gray-900 focus:bg-white text-sm sm:text-base"
                       placeholder="••••••••"
                     />
                   </div>
                </div>
 
                <div className="md:col-span-2">
-                  <label htmlFor="phone" className="block text-sm font-bold text-gray-700 mb-1.5 ml-1">
+                  <label htmlFor="phone" className="block text-xs sm:text-sm font-bold text-gray-700 mb-1 sm:mb-1.5 ml-1">
                     Phone Number (Optional)
                   </label>
                   <div className="relative group">
-                    <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none transition-colors group-focus-within:text-emerald-500 text-gray-400">
-                      <Phone className="h-5 w-5" />
+                    <div className="absolute inset-y-0 left-0 pl-3.5 sm:pl-4 flex items-center pointer-events-none transition-colors group-focus-within:text-emerald-500 text-gray-400">
+                      <Phone className="h-4 w-4 sm:h-5 sm:w-5" />
                     </div>
                     <input
                       type="tel"
                       id="phone"
                       value={formData.phone}
                       onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                      className="w-full pl-11 pr-4 py-3 bg-white/50 backdrop-blur-sm border border-white/60 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 shadow-inner transition-all placeholder-gray-400 font-medium text-gray-900 focus:bg-white"
+                      className="w-full pl-10 sm:pl-11 pr-4 py-2 sm:py-3 bg-white/50 backdrop-blur-sm border border-white/60 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 shadow-inner transition-all placeholder-gray-400 font-medium text-gray-900 focus:bg-white text-sm sm:text-base"
                       placeholder="+1 (555) 000-0000"
                     />
                   </div>
                </div>
 
                <div className="md:col-span-2">
-                  <label htmlFor="address" className="block text-sm font-bold text-gray-700 mb-1.5 ml-1">
+                  <label htmlFor="address" className="block text-xs sm:text-sm font-bold text-gray-700 mb-1 sm:mb-1.5 ml-1">
                     Delivery/Farm Address (Optional)
                   </label>
                   <div className="relative group">
-                    <div className="absolute top-3 left-0 pl-4 flex items-start pointer-events-none transition-colors group-focus-within:text-emerald-500 text-gray-400">
-                      <MapPin className="h-5 w-5" />
+                    <div className="absolute top-2.5 sm:top-3 left-0 pl-3.5 sm:pl-4 flex items-start pointer-events-none transition-colors group-focus-within:text-emerald-500 text-gray-400">
+                      <MapPin className="h-4 w-4 sm:h-5 sm:w-5" />
                     </div>
                     <textarea
                       id="address"
                       value={formData.address}
                       onChange={(e) => setFormData({ ...formData, address: e.target.value })}
                       rows={2}
-                      className="w-full pl-11 pr-4 py-3 bg-white/50 backdrop-blur-sm border border-white/60 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 shadow-inner transition-all placeholder-gray-400 font-medium text-gray-900 focus:bg-white resize-none"
+                      className="w-full pl-10 sm:pl-11 pr-4 py-2 sm:py-3 bg-white/50 backdrop-blur-sm border border-white/60 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 shadow-inner transition-all placeholder-gray-400 font-medium text-gray-900 focus:bg-white resize-none text-sm sm:text-base"
                       placeholder="123 Main St, City, State"
                     />
                   </div>
@@ -250,7 +250,7 @@ export function SignUp({ onNavigateToSignIn }: SignUpProps) {
             <button
               type="submit"
               disabled={loading}
-              className="mt-6 relative w-full overflow-hidden flex items-center justify-center gap-2 bg-gradient-to-r from-green-500 to-teal-500 text-white py-4 rounded-xl font-bold text-lg shadow-lg shadow-emerald-500/30 hover:shadow-emerald-500/50 hover:shadow-xl hover:-translate-y-0.5 transition-all duration-300 disabled:opacity-70 disabled:cursor-not-allowed group"
+              className="mt-4 sm:mt-6 relative w-full overflow-hidden flex items-center justify-center gap-2 bg-gradient-to-r from-green-500 to-teal-500 text-white py-3 sm:py-4 rounded-xl font-bold text-base sm:text-lg shadow-lg shadow-emerald-500/30 hover:shadow-emerald-500/50 hover:shadow-xl hover:-translate-y-0.5 transition-all duration-300 disabled:opacity-70 disabled:cursor-not-allowed group"
             >
               {loading ? (
                 <>
@@ -266,7 +266,7 @@ export function SignUp({ onNavigateToSignIn }: SignUpProps) {
             </button>
           </form>
 
-          <div className="mt-8 text-center pt-2">
+          <div className="mt-6 sm:mt-8 text-center pt-1 sm:pt-2">
             <p className="text-gray-600 font-medium">
               Already have an account?{' '}
               <button

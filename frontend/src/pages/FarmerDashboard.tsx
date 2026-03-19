@@ -202,42 +202,42 @@ export function FarmerDashboard() {
 
       <nav className="sticky top-0 z-50 backdrop-blur-xl bg-white/70 border-b border-white/50 shadow-[0_4px_30px_rgba(0,0,0,0.05)]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex justify-between items-center h-20">
+          <div className="flex justify-between items-center h-16 sm:h-20">
             <div className="flex items-center group cursor-pointer">
-              <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-green-500 to-emerald-600 flex items-center justify-center shadow-lg shadow-green-500/30 mr-4 transform transition-all duration-300 group-hover:scale-105 group-hover:shadow-green-500/50 group-hover:rotate-3">
-                <Sprout className="w-6 h-6 text-white" />
+              <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-gradient-to-br from-green-500 to-emerald-600 flex items-center justify-center shadow-lg shadow-green-500/30 mr-3 sm:mr-4 transform transition-all duration-300 group-hover:scale-105 group-hover:shadow-green-500/50 group-hover:rotate-3">
+                <Sprout className="w-5 h-5 sm:w-6 sm:h-6 text-white" />
               </div>
               <div>
-                <h1 className="text-2xl font-black bg-clip-text text-transparent bg-gradient-to-r from-green-700 to-emerald-700 tracking-tight">
+                <h1 className="text-xl sm:text-2xl font-black bg-clip-text text-transparent bg-gradient-to-r from-green-700 to-emerald-700 tracking-tight">
                   Farmer Hub
                 </h1>
-                <p className="text-sm font-medium text-gray-500">Welcome, {profile?.full_name}</p>
+                <p className="text-xs sm:text-sm font-medium text-gray-500">Welcome, {profile?.full_name}</p>
               </div>
             </div>
-            <div className="flex items-center gap-4">
+            <div className="flex items-center gap-2 sm:gap-4">
               <button
                 onClick={() => setActiveTab('inventory')}
-                className={`flex items-center gap-2 px-5 py-2.5 rounded-xl transition-all duration-300 font-medium ${activeTab === 'inventory' ? 'bg-green-100 text-green-700 shadow-sm border border-green-200' : 'bg-white/50 hover:bg-white/80 border border-white/50 text-gray-600'}`}
+                className={`flex items-center gap-2 px-3 sm:px-5 py-2 sm:py-2.5 rounded-lg sm:rounded-xl transition-all duration-300 font-medium ${activeTab === 'inventory' ? 'bg-green-100 text-green-700 shadow-sm border border-green-200' : 'bg-white/50 hover:bg-white/80 border border-white/50 text-gray-600'}`}
               >
-                <Package className="w-5 h-5" />
+                <Package className="w-4 h-4 sm:w-5 sm:h-5" />
                 <span className="hidden sm:inline">Inventory</span>
               </button>
               <button
                 onClick={() => setActiveTab('orders')}
-                className={`flex items-center gap-2 px-5 py-2.5 rounded-xl transition-all duration-300 font-medium ${activeTab === 'orders' ? 'bg-indigo-100 text-indigo-700 shadow-sm border border-indigo-200' : 'bg-white/50 hover:bg-white/80 border border-white/50 text-gray-600'}`}
+                className={`flex items-center gap-2 px-3 sm:px-5 py-2 sm:py-2.5 rounded-lg sm:rounded-xl transition-all duration-300 font-medium ${activeTab === 'orders' ? 'bg-indigo-100 text-indigo-700 shadow-sm border border-indigo-200' : 'bg-white/50 hover:bg-white/80 border border-white/50 text-gray-600'}`}
               >
-                <ShoppingCart className="w-5 h-5" />
+                <ShoppingCart className="w-4 h-4 sm:w-5 sm:h-5" />
                 <span className="hidden sm:inline">Orders</span>
                 {orders.filter(o => o.status === 'pending').length > 0 && (
-                  <span className="bg-red-500 text-white px-2 py-0.5 rounded-full text-xs font-bold shadow-sm">{orders.filter(o => o.status === 'pending').length}</span>
+                  <span className="bg-red-500 text-white px-1.5 py-0.5 rounded-full text-[10px] sm:text-xs font-bold shadow-sm">{orders.filter(o => o.status === 'pending').length}</span>
                 )}
               </button>
-              <div className="w-px h-8 bg-gray-200 mx-1 hidden sm:block"></div>
+              <div className="w-px h-6 sm:h-8 bg-gray-200 mx-0.5 sm:mx-1 hidden sm:block"></div>
               <button
                 onClick={signOut}
-                className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white/50 hover:bg-red-50 hover:text-red-600 hover:border-red-100 border border-white/50 shadow-sm hover:shadow-md transition-all duration-300 text-gray-600 font-medium group"
+                className="flex items-center gap-2 px-3 sm:px-5 py-2 sm:py-2.5 rounded-lg sm:rounded-xl bg-white/50 hover:bg-red-50 hover:text-red-600 hover:border-red-100 border border-white/50 shadow-sm hover:shadow-md transition-all duration-300 text-gray-600 font-medium group"
               >
-                <LogOut className="w-5 h-5 group-hover:text-red-500 transition-colors" />
+                <LogOut className="w-4 h-4 sm:w-5 sm:h-5 group-hover:text-red-500 transition-colors" />
                 <span className="hidden sm:inline">Sign Out</span>
               </button>
             </div>
@@ -245,20 +245,20 @@ export function FarmerDashboard() {
         </div>
       </nav>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 relative z-10">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10 relative z-10">
         {activeTab === 'inventory' ? (
           <>
-            <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-8 gap-4">
+            <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-6 sm:mb-8 gap-4">
           <div>
-            <h2 className="text-3xl font-extrabold text-gray-900 tracking-tight flex items-center gap-3 mb-2">
-              <Package className="w-8 h-8 text-emerald-600" />
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-gray-900 tracking-tight flex items-center gap-2 sm:gap-3 mb-1 sm:mb-2">
+              <Package className="w-6 h-6 sm:w-8 sm:h-8 text-emerald-600" />
               My Inventory
             </h2>
-            <p className="text-gray-600 font-medium text-lg">Manage your produce and reach consumers directly.</p>
+            <p className="text-gray-500 sm:text-gray-600 font-medium text-base sm:text-lg">Manage your produce and reach consumers directly.</p>
           </div>
           <button
             onClick={() => setShowAddForm(!showAddForm)}
-            className={`flex items-center gap-2 px-6 py-3 rounded-xl font-bold transition-all duration-300 shadow-lg group ${
+            className={`flex items-center gap-2 px-4 py-2.5 sm:px-6 sm:py-3 rounded-xl font-bold transition-all duration-300 shadow-lg group text-sm sm:text-base ${
               showAddForm 
               ? 'bg-white text-gray-700 border border-gray-200 hover:bg-gray-50 hover:shadow-xl hover:-translate-y-0.5' 
               : 'bg-gradient-to-r from-green-500 to-emerald-600 text-white shadow-green-500/30 hover:shadow-green-500/50 hover:shadow-xl hover:-translate-y-1'
@@ -270,19 +270,19 @@ export function FarmerDashboard() {
         </div>
 
         {showAddForm && (
-          <div className="animate-in fade-in slide-in-from-top-4 duration-500 mb-10">
-            <div className="bg-white/60 backdrop-blur-xl rounded-[2rem] shadow-[0_8px_30px_rgb(0,0,0,0.06)] border border-white/80 p-8">
-              <div className="flex items-center gap-3 mb-8">
-                <div className="w-12 h-12 bg-emerald-100 rounded-2xl flex items-center justify-center">
-                   <Sprout className="w-6 h-6 text-emerald-600" />
+          <div className="animate-in fade-in slide-in-from-top-4 duration-500 mb-8 sm:mb-10">
+            <div className="bg-white/60 backdrop-blur-xl rounded-[1.5rem] sm:rounded-[2rem] shadow-[0_8px_30px_rgb(0,0,0,0.06)] border border-white/80 p-5 sm:p-8">
+              <div className="flex items-center gap-2 sm:gap-3 mb-5 sm:mb-8">
+                <div className="w-10 h-10 sm:w-12 sm:h-12 bg-emerald-100 rounded-xl sm:rounded-2xl flex items-center justify-center">
+                   <Sprout className="w-5 h-5 sm:w-6 sm:h-6 text-emerald-600" />
                 </div>
                 <div>
-                  <h3 className="text-2xl font-bold tracking-tight text-gray-900">List New Produce</h3>
-                  <p className="text-sm text-gray-500 font-medium">Fill in the details to list your items on the market.</p>
+                  <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-gray-900">List New Produce</h3>
+                  <p className="text-xs sm:text-sm text-gray-500 font-medium">Fill in the details to list your items on the market.</p>
                 </div>
               </div>
 
-              <form onSubmit={handleAddProduct} className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <form onSubmit={handleAddProduct} className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
                 <div>
                   <label className="block text-sm font-semibold text-gray-700 mb-2 ml-1">
                     Produce Name
@@ -444,9 +444,9 @@ export function FarmerDashboard() {
             </button>
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-8">
             {products.map((product) => (
-              <div key={product.id} className="group flex flex-col bg-white/60 backdrop-blur-xl rounded-[2rem] border border-white/80 overflow-hidden shadow-[0_8px_30px_rgb(0,0,0,0.04)] hover:shadow-[0_20px_40px_rgb(0,0,0,0.08)] hover:-translate-y-2 transition-all duration-300">
+              <div key={product.id} className="group flex flex-col bg-white/60 backdrop-blur-xl rounded-[1.5rem] sm:rounded-[2rem] border border-white/80 overflow-hidden shadow-[0_8px_30px_rgb(0,0,0,0.04)] hover:shadow-[0_20px_40px_rgb(0,0,0,0.08)] hover:-translate-y-2 transition-all duration-300">
                 <div className="relative aspect-[4/3] overflow-hidden bg-emerald-50/50">
                   {product.image_url ? (
                     <img
@@ -465,11 +465,11 @@ export function FarmerDashboard() {
                   </div>
                 </div>
                 
-                <div className="p-6 relative flex-grow flex flex-col">
+                <div className="p-4 sm:p-6 relative flex-grow flex flex-col">
                   {/* Floating price tag */}
-                  <div className="absolute -top-8 right-6 w-16 h-16 bg-gradient-to-br from-emerald-500 to-teal-600 rounded-2xl shadow-lg shadow-emerald-500/30 flex items-center justify-center border-[3px] border-white group-hover:scale-110 transition-transform duration-300 group-hover:rotate-3">
-                     <div className="flex items-center text-white font-black text-lg">
-                       <IndianRupee className="w-4 h-4 mr-0.5" />
+                  <div className="absolute -top-6 sm:-top-8 right-4 sm:right-6 w-12 h-12 sm:w-16 sm:h-16 bg-gradient-to-br from-emerald-500 to-teal-600 rounded-xl sm:rounded-2xl shadow-lg shadow-emerald-500/30 flex items-center justify-center border-2 sm:border-[3px] border-white group-hover:scale-110 transition-transform duration-300 group-hover:rotate-3">
+                     <div className="flex items-center text-white font-black text-sm sm:text-lg">
+                       <IndianRupee className="w-3 h-3 sm:w-4 h-4 mr-0.5" />
                        {product.price}
                      </div>
                   </div>
@@ -516,12 +516,12 @@ export function FarmerDashboard() {
                   <table className="min-w-full divide-y divide-gray-200/50">
                     <thead className="bg-gray-50/50">
                       <tr>
-                        <th className="px-8 py-5 text-left text-xs font-bold text-gray-500 uppercase tracking-wider">Order ID</th>
-                        <th className="px-8 py-5 text-left text-xs font-bold text-gray-500 uppercase tracking-wider">Product</th>
-                        <th className="px-8 py-5 text-left text-xs font-bold text-gray-500 uppercase tracking-wider">Quantity</th>
-                        <th className="px-8 py-5 text-left text-xs font-bold text-gray-500 uppercase tracking-wider">Total</th>
-                        <th className="px-8 py-5 text-left text-xs font-bold text-gray-500 uppercase tracking-wider">Status</th>
-                        <th className="px-8 py-5 text-right text-xs font-bold text-gray-500 uppercase tracking-wider">Actions</th>
+                        <th className="px-4 sm:px-8 py-3 sm:py-5 text-left text-[10px] sm:text-xs font-bold text-gray-500 uppercase tracking-wider">Order ID</th>
+                        <th className="px-4 sm:px-8 py-3 sm:py-5 text-left text-[10px] sm:text-xs font-bold text-gray-500 uppercase tracking-wider">Product</th>
+                        <th className="px-4 sm:px-8 py-3 sm:py-5 text-left text-[10px] sm:text-xs font-bold text-gray-500 uppercase tracking-wider">Qty</th>
+                        <th className="px-4 sm:px-8 py-3 sm:py-5 text-left text-[10px] sm:text-xs font-bold text-gray-500 uppercase tracking-wider">Total</th>
+                        <th className="px-4 sm:px-8 py-3 sm:py-5 text-left text-[10px] sm:text-xs font-bold text-gray-500 uppercase tracking-wider">Status</th>
+                        <th className="px-4 sm:px-8 py-3 sm:py-5 text-right text-[10px] sm:text-xs font-bold text-gray-500 uppercase tracking-wider">Actions</th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-gray-100">
@@ -529,32 +529,34 @@ export function FarmerDashboard() {
                         const product = products.find(p => p.id === order.product_id);
                         return (
                           <tr key={order.id} className="hover:bg-white/40 transition-colors group">
-                            <td className="px-8 py-5 whitespace-nowrap text-sm font-medium text-gray-900">
-                              <span className="font-mono bg-gray-100/50 px-2 py-1 rounded text-indigo-600">#{order.id.slice(0, 8)}</span>
+                            <td className="px-4 sm:px-8 py-3 sm:py-5 whitespace-nowrap text-[12px] sm:text-sm font-medium text-gray-900">
+                              <span className="font-mono bg-gray-100/50 px-1.5 py-0.5 rounded text-indigo-600">#{order.id.slice(0, 6)}</span>
                             </td>
-                            <td className="px-8 py-5 whitespace-nowrap">
-                              <div className="flex items-center gap-3">
+                            <td className="px-4 sm:px-8 py-3 sm:py-5 whitespace-nowrap">
+                              <div className="flex items-center gap-2 sm:gap-3">
                                 {product?.image_url ? (
-                                  <img src={product.image_url} alt={product.name} className="w-10 h-10 rounded-lg object-cover shadow-sm" />
+                                  <img src={product.image_url} alt={product.name} className="w-8 h-8 sm:w-10 sm:h-10 rounded-lg object-cover shadow-sm" />
                                 ) : (
-                                  <div className="w-10 h-10 rounded-lg bg-emerald-100 flex items-center justify-center">
-                                    <Sprout className="w-5 h-5 text-emerald-500" />
+                                  <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-lg bg-emerald-100 flex items-center justify-center">
+                                    <Sprout className="w-4 h-4 sm:w-5 sm:h-5 text-emerald-500" />
                                   </div>
                                 )}
-                                <span className="font-bold text-gray-800">{product?.name || 'Unknown Product'}</span>
+                                <span className="font-bold text-gray-800 text-xs sm:text-sm">{product?.name || 'Unknown'}</span>
                               </div>
                             </td>
-                            <td className="px-8 py-5 whitespace-nowrap text-sm text-gray-600 font-medium">{order.quantity}</td>
-                            <td className="px-8 py-5 whitespace-nowrap text-sm text-gray-900 font-bold flex items-center mt-2.5">
-                              <IndianRupee className="w-4 h-4 text-gray-400 mr-0.5" />
-                              {order.total_price.toFixed(2)}
+                            <td className="px-4 sm:px-8 py-3 sm:py-5 whitespace-nowrap text-[12px] sm:text-sm text-gray-600 font-medium">{order.quantity}</td>
+                            <td className="px-4 sm:px-8 py-3 sm:py-5 whitespace-nowrap text-[12px] sm:text-sm text-gray-900 font-bold">
+                              <div className="flex items-center">
+                                <IndianRupee className="w-3 h-3 sm:w-4 h-4 text-gray-400 mr-0.5" />
+                                {order.total_price.toFixed(2)}
+                              </div>
                             </td>
-                            <td className="px-8 py-5 whitespace-nowrap">
-                               {order.status === 'completed' && <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-green-100 text-green-700"><CheckCircle className="w-3.5 h-3.5" /> Completed</span>}
-                               {order.status === 'cancelled' && <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-red-100 text-red-700 border border-red-200"><XCircle className="w-3.5 h-3.5" /> Cancelled safely</span>}
-                               {order.status === 'pending' && <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-700 animate-pulse"><Clock className="w-3.5 h-3.5" /> Action Required</span>}
+                            <td className="px-4 sm:px-8 py-3 sm:py-5 whitespace-nowrap">
+                               {order.status === 'completed' && <span className="inline-flex items-center gap-1 px-1.5 sm:px-3 py-0.5 sm:py-1 rounded-full text-[10px] sm:text-xs font-bold bg-green-100 text-green-700"><CheckCircle className="w-3 sm:w-3.5 h-3 sm:h-3.5" /> Done</span>}
+                               {order.status === 'cancelled' && <span className="inline-flex items-center gap-1 px-1.5 sm:px-3 py-0.5 sm:py-1 rounded-full text-[10px] sm:text-xs font-bold bg-red-100 text-red-700 border border-red-200"><XCircle className="w-3 sm:w-3.5 h-3 sm:h-3.5" /> Cancelled</span>}
+                               {order.status === 'pending' && <span className="inline-flex items-center gap-1 px-1.5 sm:px-3 py-0.5 sm:py-1 rounded-full text-[10px] sm:text-xs font-bold bg-amber-100 text-amber-700 animate-pulse"><Clock className="w-3 sm:w-3.5 h-3 sm:h-3.5" /> Review</span>}
                             </td>
-                            <td className="px-8 py-5 whitespace-nowrap text-right">
+                            <td className="px-4 sm:px-8 py-3 sm:py-5 whitespace-nowrap text-right">
                               {order.status === 'pending' && (
                                 <button 
                                   onClick={() => handleMarkComplete(order.id)}
