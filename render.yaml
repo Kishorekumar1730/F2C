@@ -1,0 +1,30 @@
+services:
+  # Backend Web Service
+  - type: web
+    name: f2c-backend
+    runtime: node
+    plan: free # Change to paid if using a persistent disk
+    buildCommand: npm install && npm run build:backend
+    startCommand: npm run start --prefix backend
+    envVars:
+      - key: PORT
+        value: 5000
+      - key: NODE_ENV
+        value: production
+      - key: MONGODB_URI
+        sync: false # Set this in Render dashboard
+      - key: JWT_SECRET
+        sync: false # Set this in Render dashboard
+      - key: NODE_VERSION
+        value: 20
+
+  # Frontend Static Site
+  - type: web
+    name: f2c-frontend
+    runtime: static
+    plan: free
+    buildCommand: npm install && npm run build:frontend
+    publishPath: frontend/dist
+    envVars:
+      - key: VITE_API_URL
+        sync: false # Set this in Render dashboard to backend URL + /api
