@@ -35,7 +35,12 @@ app.use('/uploads', express.static(join(__dirname, '../uploads')));
 
 // Sample health check endpoint
 app.get('/api/health', (req, res) => {
-  res.json({ status: 'ok', message: 'Backend is running correctly with MongoDB!' });
+  res.json({ status: 'ok', message: 'Backend is running correctly with MongoDB!', timestamp: new Date() });
+});
+
+// Root handler to confirm deployment
+app.get('/', (req, res) => {
+  res.send('F2C Backend is up and running!');
 });
 
 // Start the server
